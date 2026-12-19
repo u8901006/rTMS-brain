@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>rTMS Brain &middot; 重複經顱磁刺激文獻日報 &middot; 2026年12月20日</title>
+<meta name="description" content="2026年12月20日 rTMS 重複經顱磁刺激文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>rTMS Brain &middot; 重複經顱磁刺激文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月20日</span>
+        <span class="badge badge-count">📊 16 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日 rTMS 文獻趨勢</h2>
+    <p class="summary-text">今日文獻呈現廣泛主題分布，涵蓋從帕金森病 gait 訓練、腦連結影像、 epilepsy 飲食影響到新穎的 interoception 領域。其中關於神經調控與 rTMS 的研究聚焦於 cerebellar iTBS 與 SCA3、post-stroke VSE impairment 的 network biomarker 以及 EEG source localization 的技術優化，顯示出對非侵入性調控機制與腦機介面整合的持續興趣。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>輪迴腦刺激經顱磁刺激調節小腦在自閉症譜系症類型 3 中的效果：一項 TMS-EMG 研究</h3>
+          <p class="journal-source">Neurophysiologie clinique = Clinical neurophysiology &middot; Cerebellar iTBS modulates cortical excitability in spinocerebellar ataxia type 3: A TMS-EMG study</p>
+          <p>雙邊小腦間質性 theta 刺激 (iTBS) 顯著降低運動誘發電位幅度，增加 CSP/MEP 比值，證明其能調節皮質興奮-抑制平衡，且僅在右半球顯顯效果，預測臨床改善潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">38 例 Spinocerebellar ataxia type 3 (SCA3) 病人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">21 天雙邊小腦間質性 theta 刺激 (iTBS) 或假刺激</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">假刺激對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">MEP 持續降低、CSP/MEP 增加，臨床上 ICARS 分數改善相關</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">神經可塑性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211214/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🩺</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>中風後視覺空間執行功能障礙的神經基礎：以右側行動模式網絡為核心</h3>
+          <p class="journal-source">NeuroImage. Clinical &middot; A right-lateralized action mode network as a neural substrate of post-stroke visuospatial-executive impairment</p>
+          <p>中風後 VSE 障礙主要歸因於右側行動模式網絡，其中右顳上回與前扣帶皮質之間的功能連結變化與復健改善�顯著相關，提出可作為復健目標的網絡生物標誌。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">74 例中風伴認知障礙患者，其中 29 例參與復健 subgroup</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">個別化左側 DLPFC 經顱磁刺激目標 site 導引的功能連結變化</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">基線比較、復健前後差異</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">復健期間右側顳上回(-pmAMN) 至左 DLPFC 的連結變化預測 VSE 效能變化</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">中風復健</span><span class="tag">TMS 參數最佳化</span><span class="tag">神經影像導航</span><span class="tag">神經可塑性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211358/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>基於試次數量與反向法選擇的 ERP 來源定位 SNR 基準測試</h3>
+          <p class="journal-source">Journal of neural engineering &middot; SNR-Based Benchmarking of Trial Number and Inverse Method Selection in ERP Source Localization Studies</p>
+          <p>量化了試次數量、反向歸一化方法與源空間解析度對 ERP 來源定位 SNR 的影響，指出 15mm 空間解析與 eLORETA/MNE 方法在不同情境下的最優組合，提供優化 EEG 實驗協議的數據化依據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">10 位健康受試者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">不同試次數 (100-2000) 與四種反向法 (MNE, dSPM, sLORETA, eLORETA) 的組合</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同試次與方法對 SNR 的影響比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">SNR 隨試次增加而提升，15mm 空間解析於平均 SNR 最高，方法選擇顯著影響變異性與收斂速度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">神經影像導航</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211201/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>輪迴小腦 iTBS 調節運動誘發電位在 SCA3 中的效應</h3>
+          <p class="journal-source">Neurophysiologie clinique = Clinical neurophysiology &middot; Cerebellar iTBS modulates cortical excitability in spinocerebellar ataxia type 3: A TMS-EMG study</p>
+          <p>重複說明第 1 篇之核心發現，作為 iTBS 在 SCA3 中調節皮質興奮性的直接證明，強調右半球特異性與臨床相關性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">38 例 SCA3 病人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">21 天雙邊小腦 iTBS</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">假刺激</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">MEP 幅度顯著降低，CSP/MEP 比值增加，臨床分數 ICARS 改善相關</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">神經可塑性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211214/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>預測超音波神經調控：組織彈性與神經衝動動力學框架</h3>
+          <p class="journal-source">Journal of neural engineering &middot; An open-source framework for predicting ultrasound neuromodulation: bridging tissue elastomechanics and neuron firing dynamics</p>
+          <p>提出一個開源框架 ultraneuron，整合超音波聲學、組織彈性與 Hodgkin-Huxley 神經模型，能預測 per-voxel firing 模式，為焦點超音波神經調控的機制解析與參數最佳化提供強大工具。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">理論與模擬模型 (人類顱骨 through 經側向下殘殼超音波暴露)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">超音波參數 (壓力、應變、加熱) 與六種機制模組 (Piezo1, TREK-1 等) 的綜合模擬</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同機制模組對喚峰計數的相對貢獻</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">建模預測顯示摻入壓力、應變與加熱後，不同機制 (cavitation, thermosensors, Piezo1 inactivation) 單獨或共同影響神經喚峰活動</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">神經影像導航</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211199/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🚶</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>12 週音樂或心理歌唱訓練對帕金森病步態的影響比較</h3>
+          <p class="journal-source">Neurorehabilitation and neural repair &middot; Comparing the Effects of 12 Weeks of Training Using Music or Mental Singing to Enhance Gait in Parkinson Disease</p>
+          <p>比較 12 週外部音樂與心理歌唱訓練對帕金森病步態的影響，發現兩者均能改善無提示步速、步時變異性與踏步頻率，心理歌唱作為無需裝置的易得策略具備潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">74 例帕金森病 (PD) 病人，61 例完成干預</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">12 週音樂訓練或心理歌唱訓練 (每週 2 次課堂 + 3 次家庭練習)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">外部音樂 vs. 心理歌唱</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">無提示步速、步時變異性、踏步頻率均有顯著改善，兩組間無顯著交互作用</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">運動皮質興奮性</span><span class="tag">gait rehab</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43212776/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🩺</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>中風後視覺空間執行功能障礙的神經基礎：以右側行動模式網絡為核心 (重複條目)</h3>
+          <p class="journal-source">NeuroImage. Clinical &middot; A right-lateralized action mode network as a neural substrate of post-stroke visuospatial-executive impairment</p>
+          <p>見 Rank 2，此處作為次要收錄展示同主題之不同期刊出處。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">74 例中風伴認知障礙患者，其中 29 例參與復健 subgroup</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">個別化左側 DLPFC TMS 目標 site 導引的功能連結變化</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">基線比較、復健前後差異</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">復健期間右側顳上回(-pmAMN) 至左 DLPFC 的連結變化預測 VSE 效能變化</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">中風復健</span><span class="tag">TMS 參數最佳化</span><span class="tag">神經影像導航</span><span class="tag">神經可塑性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211358/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Shared and Unique Predictors of Depressive Symptoms and Wellbeing Among Adults with Spinal Cord Injury</h3>
+          <p class="journal-source">Archives of physical medicine and rehabilitation</p>
+          <p>在脊髓損傷成年人中，正念是抑鬱症獨特預測因子，而自覺效能、韌性與自我管理顯著貢獻心理福祉，疼痛干擾則是共同預測兩種心理結果的變項。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">焦慮症</span><span class="tag">PTSD</span><span class="tag">神經調控技術</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211863/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👁️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Blindness reshapes mental time travel: From perceptual scenes to conceptual scaffolds</h3>
+          <p class="journal-source">Neuropsychologia</p>
+          <p> blindness 個體在心理時間旅行能力上與視見個體無異，但構建內在世界的方式不同：視見個體依賴視覺細節與場景腦區，而失明個體強調思想與情感，並重新啟用顳葉皮質，顯示大腦具適應性重組潛能。</p>
+          <div class="card-footer">
+            <span class="tag">認知功能</span><span class="tag">神經可塑性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211726/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Aberrant claustrum connectivity in preterm-born neonates and adults</h3>
+          <p class="journal-source">NeuroImage</p>
+          <p>早產出生與 claustrum 連結模式改變相關，新生兒期出現廣泛降低，成年期則轉為特定區域 (顳葉、額葉) 之連結變化，並與注意力與認知功能相關。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像導航</span><span class="tag">神經可塑性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211706/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Biobank-scale benchmarking of automated white matter hyperintensity segmentation methods</h3>
+          <p class="journal-source">NeuroImage</p>
+          <p>在 30,083 例 UK Biobank 參與者中 benchmarking 八種 WMH 分割方法，發現方法間在排序一致性高，但絕對體積與病灶位置差異大，選擇方法需預先指定而非作為預處理默認選項。</p>
+          <div class="card-footer">
+            <span class="tag">神經影像導航</span><span class="tag">TMS 參數最佳化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211705/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🫁</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Behavioral and neural responses to unexpected changes in inspiratory load</h3>
+          <p class="journal-source">NeuroImage</p>
+          <p>探討意外呼吸負載變化下的預測更新機制，發現前扣帶皮質、右前島葉、左杏仁核與腦乙狀感官運動複合體啟動快速，隨重複呈現降低，揭示了腦幹與邊緣系統在 interoceptive 預測調節中的角色。</p>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">interoception</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211704/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Assessment of cardiovascular risk markers in adults with epilepsy on a modified Atkins diet: A one-year prospective study</h3>
+          <p class="journal-source">Seizure</p>
+          <p>長期修正阿廷斯飲食 (MAD) 導致 BMI、體脂率顯著下降，但總膽固醇與 LDL-C 增加，腦血管厚度與斑塊無顯著變化，提醒在 epilepsy 病人中進行長期飲食干預時需監測脂質變化。</p>
+          <div class="card-footer">
+            <span class="tag">癲痫</span><span class="tag">神經調控技術</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211462/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Analysis of the time threshold for seizure termination hazard in pediatric intensive care unit patients based on continuous electroencephalography</h3>
+          <p class="journal-source">Seizure</p>
+          <p>在 PICU 中，電圖性癲癇與電臨床癲癇的終止危險峰值約在 2 分鐘，急遷落點約在 3.5-4 分鐘，超過此門檻與出院時 Glasgow Coma Scale 惡性相關，作為預後標記潛力。</p>
+          <div class="card-footer">
+            <span class="tag">癲痫</span><span class="tag">TMS 參數最佳化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211460/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💻</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>TopoEEGNet: a compact motor-imagery decoder with an exact band-by-channel decomposition of its decisions</h3>
+          <p class="journal-source">Journal of neural engineering</p>
+          <p>提出極緻的 motor-imagery BCI 解碼器 TopoEEGNet，參數量極少 (11,088) 卻能與成熟方法媲美，每個決策可精確分解為頻帶通道貢獻，極利於 BCI 臨床應用與解讀。</p>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">腦機介面</span><span class="tag">運動皮質興奮性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211202/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>SNR-Based Benchmarking of Trial Number and Inverse Method Selection in ERP Source Localization Studies (重複條目)</h3>
+          <p class="journal-source">Journal of neural engineering</p>
+          <p>見 Rank 3，此處作為次要收錄展示同主題之不同條目編號。</p>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">神經影像導航</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211201/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">神經調控技術</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">慢性疼痛</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">中風復健</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經可塑性</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">TMS 參數最佳化</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">腦機介面</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">rTMS</span><span class="keyword">神經調控</span><span class="keyword">經顱磁刺激</span><span class="keyword">iTBS</span><span class="keyword">SCA3</span><span class="keyword">中風復健</span><span class="keyword">EEG source localization</span><span class="keyword">ultrasound neuromodulation</span><span class="keyword">Parkinson gait</span><span class="keyword">cerebellar stimulation</span></div></div>
+
+  <div class="clinic-banner">
+    <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+      <span class="clinic-icon">🏥</span>
+      <span class="clinic-name">李政洋身心診所首頁</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/rTMS-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
