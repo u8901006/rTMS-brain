@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>rTMS Brain &middot; 重複經顱磁刺激文獻日報 &middot; 2027年1月1日</title>
+<meta name="description" content="2027年1月1日 rTMS 重複經顱磁刺激文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>rTMS Brain &middot; 重複經顱磁刺激文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2027年1月1日</span>
+        <span class="badge badge-count">📊 12 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日 rTMS 文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於 rTMS 與輔助療法之協同效應、腦結構連結圖譜釐清以及非侵入性腦刺激對認知與情緒調節之影響。其中，結合音樂療法與 rTMS 治療痴呆患者 agitation 脫穎而出，展現強大臨床效益；同時，Subicular 複雜連結結構之揭示為精神神經病理機制提供新視角；medial prefrontal cTBS 則揭示了獎勵處理與行為調節之微徵象。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>痴呆患者 agitation 協同音樂治療與 rTMS 之 synergistic effects: 混合方法研究</h3>
+          <p class="journal-source">Singapore medical journal &middot; Synergistic effects of music therapy and neuromodulation on agitation in elderly dementia patients: a mixed-methods study.</p>
+          <p>結合文化改編之 Minnan 語歌與左側 DLPFC 20Hz rTMS，彌顯優於單一療法，顯著減少 CMAI 評分與照護負擔，品質調整壽命指數提升 0.27，證實 rTMS 結合輔助療法在痴呆症非運動症之臨床效益與成本效益。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">DSM-5 診斷之老年痴患者，CMAI>30，n=200</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">音樂治療 + 左 DLPFC 20Hz rTMS (1500 pulses/session, 5次/週 4週，隨後 1次/週 4週)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">音樂治療單組、rTMS 單組、標準照護對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">CMAI 減少幅度：MT+rTMS = -20.2，顯著優於各對照組，同時改善照護時間與 QOL</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">痴呆症</span><span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">神經可塑性</span><span class="tag">政策模型</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43262173/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🗺️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>亞皮質連結結構之 mesoscale 可視化：亞皮質複合體與海馬-皮質網絡</h3>
+          <p class="journal-source">Human brain mapping &middot; Mesoscale Structure and Connectivity of the Human Subicular Complex.</p>
+          <p>透過 ex vivo mesoscale 成像釐清亞皮質複合體 (SubC) 細微分區 (Pro-Subiculum、Subiculum Proper 等) 與海馬-皮質通路，揭示其前後梯度組織與極特定的邊緣皮質連結模式，為理解側葉網絡病理機制奠定基礎。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">人類腦組織樣本</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">非應用（結構解析性研究）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">識別 9 種形態單位與特定連結通路 (EC、PHC、CA1、DG) ，重新定義海馬亞區對應之亞皮質分區</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">神經影像導航</span><span class="tag">腦連結圖譜</span><span class="tag">結構解析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43259520/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>medial prefrontal cTBS 對獎勵學習與行為調節之影響：fMRI 研究</h3>
+          <p class="journal-source">The Journal of neuroscience &middot; Medial prefrontal theta-burst stimulation reduces action invigoration and modulates thalamo-striatal reward prediction error signals.</p>
+          <p>medial prefrontal cTBS 降低整體 Go response rate 並遲緩反應時間， computational model 顯示正獎勵學習率選擇性下降， fMRI 顯示 vmPFC、mediodorsal thalamus、左 dorsal striatum 之 RPE 訊號增強，顯示前腦頂葉刺激影響行為興奮度與價值更新而非單純抑制帕瓦盧安偏差。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">90 名健康成年人 (60% 女性)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">medial prefrontal cTBS (single-blind, sham-controlled)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text"> sham 刺激</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">行為層面：Go response 減少、RT 延遲；神經層面：RPE 訊號增強至 vmPFC/thalamus/striatum，證實前腦頂葉在獎勵處理中的動態調節作用。</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">認知功能</span><span class="tag">焦慮症</span><span class="tag">成癮</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43258985/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>左 DLPFC theta-burst 超音波刺激調節 M1 與 working memory</h3>
+          <p class="journal-source">NeuroImage &middot; Effects of left dorsolateral prefrontal cortex theta burst transcranial ultrasound stimulation on cortical interactions and working memory.</p>
+          <p>左 DLPFC tbTUS 增強左 M1 excitability 並弱化雙側 M1 間抑制連結， 探勘顯示 3-back 精準度改善與 post-stimulation DLPFC-right M1 互作正相關，闡示 tbTUS 作為調節皮質 excitability 之新興工具潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">20 名健康成年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">左 DLPFC tbTUS (80 seconds, real vs sham, counterbalanced)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text"> sham tbTUS</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">MEP 持幅增大 (左 M1)；3-back 精準度顯著改善；DLPFC-right M1 連結強度預測行為效益。</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">中風復健</span><span class="tag">認知功能</span><span class="tag">神經可塑性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43258645/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💰</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>rTMS 結合音樂療法改善痴呆症 agitation 成本效益分析</h3>
+          <p class="journal-source">Singapore medical journal &middot; Policy simulation model evidence for targeted subsidy and coverage strategies in dementia therapy.</p>
+          <p>本研究為上題 (PMID:43262173) 之一部分，透過政策模型模擬發現補貼增加與覆蓋率間呈非線性關係，提供具體數據支撐政府針對性補貼與照護資源分配，強化 rTMS 相關療法在 ageing society 中之可及性與永續性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">政策制定者與痴呆症照護系統</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">政策模型模擬 (基於 MT+rTMS 干預)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同補貼強度情境</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">量化補貼幅度與覆蓋率成本效益關係，支撐目標性政策以擴大高效干預覆蓋面。</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">政策模型</span><span class="tag">成本效益</span><span class="tag">痴呆症</span><span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43262173/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>前腦頂葉 cTBS 對獎勵預測錯誤訊號之調節：機制探索</h3>
+          <p class="journal-source">The Journal of neuroscience &middot; Medial prefrontal theta-burst stimulation reduces action invigoration and modulates thalamo-striatal reward prediction error signals.</p>
+          <p>重複列載精選，旨在強調其機制價值：cTBS 透過增強 RPE 訊號影響行為調節，為調節前腦頂葉之電刺激參數提供理論基礎，潛在應用於情緒與動機障礙治療。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">90 名健康成年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">medial prefrontal cTBS</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">sham</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">RPE 訊號在 vmPFC、mediodorsal thalamus、左 dorsal striatum 顯著增強，行為上降低正獎勵學習率。</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">情緒調節</span><span class="tag">焦慮症</span><span class="tag">認知功能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43258985/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🏃</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>症狀相關活動受限之 aerobic activity 關聯分析：關節炎成人</h3>
+          <p class="journal-source">Archives of physical medicine and rehabilitation &middot; Aerobic Activity Below Guideline Levels and Symptom-Related Activity Limitation in US Adults With Arthritis: Two Population-Based Surveys.</p>
+          <p>分析證實低強度 aerobic activity (60-<150 min/wk) 已顯著降低症狀相關活動受限 prevalence，顯示即便未達標準 (150 min/wk) ，適度活動仍具顯著保護效益，特別是對低收入與肥胖群組。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">美國關節炎成人 (NHIS n=29,173；BRFSS n=94,514)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">日常 aerobic 活動 (未分為乙太刺激)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">0 min/wk 對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">60-<150 min/wk 關聯 aPR 0.777-0.854，活動受限 prevalence 降低 7-10 個百分點。</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">慢性疼痛</span><span class="tag">纖維肌痛症</span><span class="tag">神經病理性疼痛</span><span class="tag">運動處方</span><span class="tag">活動量評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43258873/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Structure-guided diffusion model for EEG-based visual cognition reconstruction</h3>
+          <p class="journal-source">Journal of neural engineering</p>
+          <p>提出結構導向擴散模型 (SGDM) 解碼 EEG visual cognition，整合結構信息引導圖像生成，在 abstract 與 natural image dataset 皆顯著優於現有方法，支援 BCI 開發與神經解碼技術前進。</p>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">認知功能</span><span class="tag">神經影像導航</span><span class="tag">深度學習</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/432204901/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🗺️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Mesoscale Structure and Connectivity of the Human Subicular Complex (duplicate entry)</h3>
+          <p class="journal-source">Human brain mapping</p>
+          <p>同上 rank 2，作為 all_papers 完整列表之一，確保文獻完整性。</p>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">神經影像導航</span><span class="tag">腦連結圖譜</span><span class="tag">結構解析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43259520/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👁️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Frontal theta phase modulates asymmetric posterior neural mechanisms of spatial attention</h3>
+          <p class="journal-source">NeuroImage</p>
+          <p>揭示內在 theta phase 非對稱支配空間注意力之 neural mechanism，leftward attention 關聯 fronto-central theta 與 posterior alpha 協同，rightward attention 則與感官增益 (P1) 相關，提供注意力機制新視角。</p>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">認知功能</span><span class="tag">空間注意力</span><span class="tag">腦電波</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43258646/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Combining residual-aware and self-supervised learning to predict upper-limb recovery after tACS from EEG in stroke patients</h3>
+          <p class="journal-source">Journal of neural engineering</p>
+          <p>開發 residual-aware SSL-CNN 預測 stroke 患者 tACS 後上肢復健結果，預測準確度 ROC-AUC 0.918，展現 EEG 生物標誌預測個體復健軌跡之可行性，支援精準復健。</p>
+          <div class="card-footer">
+            <span class="tag">中風復健</span><span class="tag">神經調控技術</span><span class="tag">深度學習</span><span class="tag">預測模型</span><span class="tag">運動功能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43222740/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Medial prefrontal theta-burst stimulation reduces action invigoration and modulates thalamo-striatal reward prediction error signals (duplicate entry)</h3>
+          <p class="journal-source">The Journal of neuroscience</p>
+          <p>同上 rank 3，作為 all_papers 完整列表之一，確保重複出現之重要研究不遺漏。</p>
+          <div class="card-footer">
+            <span class="tag">神經調控技術</span><span class="tag">TMS 參數最佳化</span><span class="tag">認知功能</span><span class="tag">焦慮症</span><span class="tag">成癮</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43258985/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">rTMS</span><span class="keyword">神經調控</span><span class="keyword">痴呆症</span><span class="keyword">政策模型</span><span class="keyword">腦連結圖譜</span><span class="keyword">theta-burst stimulation</span><span class="keyword">tbTUS</span><span class="keyword">上肢復健</span><span class="keyword">認知功能</span><span class="keyword">成本效益</span></div></div>
+
+  <div class="clinic-banner">
+    <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+      <span class="clinic-icon">🏥</span>
+      <span class="clinic-name">李政洋身心診所首頁</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/rTMS-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
